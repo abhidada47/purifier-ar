@@ -21,6 +21,12 @@ h1{font-weight:300;font-size:30px;line-height:1.15;margin:0 0 14px}
 .steps button[aria-pressed=true]{background:#E9ECEE;color:#1D2023;border-color:#E9ECEE}
 #ar{width:100%;min-height:56px;border:0;border-radius:28px;background:#E9ECEE;color:#1D2023;font:inherit;font-size:19px}
 button{cursor:pointer}button:focus-visible{outline:3px solid #9FD3FF;outline-offset:2px}
+#play{width:100%;min-height:52px;margin-bottom:10px;border:1px solid #59616A;border-radius:26px;background:#33373D;color:inherit;font:inherit;font-size:18px}
+#ui{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));padding:0 16px;text-align:center;pointer-events:none;color:#F3F4F5;font:500 17px/1.4 Albert,system-ui,sans-serif}
+#hint{display:inline-block;margin:0 0 12px;padding:10px 18px;border-radius:22px;background:rgba(29,32,35,.82)}
+#bar{display:flex;gap:10px;justify-content:center;pointer-events:auto}
+#bar button{min-height:58px;padding:0 20px;border:0;border-radius:29px;background:rgba(29,32,35,.86);color:#F3F4F5;font:inherit;font-size:17px}
+#bar #go{flex:0 1 170px;background:#F3F4F5;color:#1D2023;font-size:20px}
 #msg{margin:12px 0 0;font-size:15px;color:#C3C8CE}
 small{display:block;margin-top:8px;font-size:13px;color:#AAB1B8}
 [hidden]{display:none!important}
@@ -28,36 +34,54 @@ small{display:block;margin-top:8px;font-size:13px;color:#AAB1B8}
 </style>
 </head>
 <body>
-<model-viewer id="m" src="purifier.glb" ios-src="purifier.usdz" alt="A grey wall-mounted water purifier that opens to show four filters and a tank"
+<model-viewer id="m" src="purifier.glb?v=2" ios-src="purifier.usdz?v=2" alt="A grey wall-mounted water purifier that opens to show four filters and a tank"
  ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
- autoplay camera-controls touch-action="pan-y" interaction-prompt="none" disable-tap
+ camera-controls touch-action="pan-y" interaction-prompt="none" disable-tap
  camera-target="-0.13m 0.04m 0.25m" camera-orbit="0deg 86deg 2.6m" field-of-view="30deg"
  min-camera-orbit="-80deg 40deg 0.9m" max-camera-orbit="80deg 110deg 4.5m"
  environment-image="neutral" exposure="1" tone-mapping="aces">
  <span slot="ar-button"></span>
+ <div id="ui" hidden>
+  <p id="hint">Move your phone slowly until the purifier is on the wall.</p>
+  <div id="bar" hidden><button id="prev">Back</button><button id="go">Start</button><button id="next">Next</button></div>
+ </div>
 </model-viewer>
 <main>
  <h1>Follow the water</h1>
  <div class="steps" role="group" aria-label="Jump to a step"></div>
+ <button id="play" hidden>Play</button>
  <button id="ar" hidden>View on my wall</button>
  <p id="msg" aria-live="polite">Loading the purifier.</p>
  <small>Concept by Abhishek Bhosale. Not a real product. Readings are samples.</small>
 </main>
 <script>
-const m=document.getElementById('m'),ar=document.getElementById('ar'),msg=document.getElementById('msg'),box=document.querySelector('.steps');
-const steps=[['Closed',0],['Muddy water',3.4],['Sediment',6.2],['Carbon',10.3],['RO',14.5],['UV',19.2],['Clean water',23.3],['Glass',30.4]];
-const btns=steps.map(([n,t])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>{m.currentTime=t;m.play()};box.append(b);return b});
+const $=id=>document.getElementById(id),m=$('m'),ar=$('ar'),msg=$('msg'),box=document.querySelector('.steps'),ui=$('ui'),bar=$('bar'),hint=$('hint'),go=$('go'),play=$('play');
+const T0=4,END=37.7; // the first 4 seconds of the file are the closed purifier
+const steps=[['Closed',T0],['Muddy water',7.4],['Sediment',10.2],['Carbon',14.3],['RO',18.5],['UV',23.2],['Clean water',27.3],['Glass',34.4]];
+let playing=false,started=false,last=-1,inAR=false;
+function step(){let i=0;steps.forEach((s,j)=>{if(m.currentTime>=s[1]-.05)i=j});return i}
+function label(){const t=playing?'Pause':started?'Continue':'Start';go.textContent=t;play.textContent=t==='Start'?'Play':t;
+ $('prev').hidden=$('next').hidden=!started;if(inAR&&!bar.hidden)hint.textContent=started?steps[step()][0]:'Drag to move it. Tap Start when it looks right.'}
+function set(p){playing=p;if(p){started=true;m.play()}else m.pause();label()}
+function reset(){m.pause();m.currentTime=T0;playing=started=false;label()}
+function jump(i){m.currentTime=steps[Math.max(0,Math.min(steps.length-1,i))][1];set(true)}
+const btns=steps.map(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>i?jump(i):reset();box.append(b);return b});
+go.onclick=play.onclick=()=>set(!playing);
+$('prev').onclick=()=>jump(step()-1);$('next').onclick=()=>step()===steps.length-1?reset():jump(step()+1);
+bar.addEventListener('beforexrselect',e=>e.preventDefault()); // a button tap must not move the purifier
 function frame(){const a=m.clientWidth/m.clientHeight,r=Math.max(1.6,1.5/a);m.cameraOrbit='0deg 86deg '+r.toFixed(2)+'m';m.jumpCameraToGoal()}
-let last=-1;
-setInterval(()=>{if(!m.loaded)return;let i=0;steps.forEach((s,j)=>{if(m.currentTime>=s[1]-.05)i=j});if(i!==last){btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const b=btns[i];box.scrollTo({left:b.offsetLeft-box.offsetLeft-40,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});last=i}},200);
-m.addEventListener('load',()=>{frame();
+setInterval(()=>{if(!m.loaded)return;if(playing&&(m.currentTime>=END||m.currentTime<T0-.5))reset();const i=step();if(i!==last){btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const b=btns[i];box.scrollTo({left:b.offsetLeft-box.offsetLeft-40,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});last=i;label()}},100);
+m.addEventListener('load',()=>{frame();m.play();reset();play.hidden=false;
  if(m.canActivateAR){ar.hidden=false;msg.textContent='Stand 1 to 2 metres from a wall with some texture or a picture on it.'}
  else if(/Android|iPhone|iPad/i.test(navigator.userAgent))msg.textContent=/Android/i.test(navigator.userAgent)?'AR is not available here. Open this page in Chrome and check that your phone supports Google Play Services for AR.':'AR is not available here. Open this page in Safari.';
  else msg.textContent='Open this page on your phone to see it on your wall. Drag to look around.'});
 m.addEventListener('error',()=>{if(!m.loaded)msg.textContent='The purifier did not load. Check your connection and reload the page.'});
-ar.onclick=()=>{m.currentTime=0;m.play();m.activateAR()};
-m.addEventListener('ar-status',e=>{if(e.detail.status==='failed')msg.textContent='AR could not start. Move to a brighter place and try again.';if(e.detail.status==='session-started'){m.currentTime=0;m.play()}});
-addEventListener('resize',()=>m.loaded&&frame());
+ar.onclick=()=>{reset();m.activateAR()};
+m.addEventListener('ar-status',e=>{const s=e.detail.status;
+ if(s==='session-started'){inAR=true;ui.hidden=false;bar.hidden=true;hint.textContent='Move your phone slowly until the purifier is on the wall.';reset()}
+ else if(s==='object-placed'){bar.hidden=false;label()}
+ else{inAR=false;ui.hidden=true;reset();if(s==='failed')msg.textContent='AR could not start. Move to a brighter place and try again.'}});
+addEventListener('resize',()=>m.loaded&&!inAR&&frame());
 </script>
 </body>
 </html>
