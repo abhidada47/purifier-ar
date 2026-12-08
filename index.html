@@ -22,11 +22,21 @@ h1{font-weight:300;font-size:30px;line-height:1.15;margin:0 0 14px}
 #ar{width:100%;min-height:56px;border:0;border-radius:28px;background:#E9ECEE;color:#1D2023;font:inherit;font-size:19px}
 button{cursor:pointer}button:focus-visible{outline:3px solid #9FD3FF;outline-offset:2px}
 #play{width:100%;min-height:52px;margin-bottom:10px;border:1px solid #59616A;border-radius:26px;background:#33373D;color:inherit;font:inherit;font-size:18px}
-#ui{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));padding:0 16px;text-align:center;pointer-events:none;color:#F3F4F5;font:500 17px/1.4 Albert,system-ui,sans-serif}
-#hint{display:inline-block;margin:0 0 12px;padding:10px 18px;border-radius:22px;background:rgba(29,32,35,.82)}
-#bar{display:flex;gap:10px;justify-content:center;pointer-events:auto}
-#bar button{min-height:58px;padding:0 20px;border:0;border-radius:29px;background:rgba(29,32,35,.86);color:#F3F4F5;font:inherit;font-size:17px}
-#bar #go{flex:0 1 170px;background:#F3F4F5;color:#1D2023;font-size:20px}
+#xrc{position:fixed;inset:0;z-index:5}
+#xr{position:fixed;inset:0;z-index:10;color:#F3F4F5;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom));text-align:center}
+#xr button{min-height:56px;padding:0 20px;border:0;border-radius:28px;background:rgba(29,32,35,.86);color:#F3F4F5;font:inherit;font-size:17px}
+#xr #xplace,#xr #xgo{background:#F3F4F5;color:#1D2023;font-size:20px;min-width:170px}#xr #xplace{min-width:240px}#xr #xplace:disabled{background:rgba(29,32,35,.8);color:#AAB1B8}
+#xtop{width:100%;display:flex;gap:8px;justify-content:space-between;align-items:center}
+#xtop button{min-height:46px;min-width:68px;padding:0 10px;font-size:16px}
+#xr ol{flex:1;display:flex;justify-content:center;gap:4px;margin:0;padding:0;list-style:none;font-size:14px}
+#xr li{padding:8px 9px;border-radius:18px;background:rgba(29,32,35,.7);color:#C3C8CE}#xr li.now{background:#F3F4F5;color:#1D2023}#xr li.done{color:#8FE7B4}
+#coach{margin:auto;width:230px}#coach svg{width:100%;display:block}
+#coach .ph{animation:sweep 3.2s ease-in-out infinite}@keyframes sweep{0%,100%{transform:translateX(-46px)}50%{transform:translateX(46px)}}
+@media(prefers-reduced-motion:reduce){#coach .ph{animation:none}}
+#xlow{margin-top:auto;width:100%}#coach:not([hidden])~#xlow{margin-top:0}
+#xmsg{display:inline-block;max-width:340px;margin:0 0 14px;padding:12px 20px;border-radius:24px;background:rgba(29,32,35,.86);font-size:18px;line-height:1.35}
+#xbar{display:flex;gap:10px;justify-content:center}
+body[data-ar] model-viewer,body[data-ar] main{visibility:hidden}
 #msg{margin:12px 0 0;font-size:15px;color:#C3C8CE}
 small{display:block;margin-top:8px;font-size:13px;color:#AAB1B8}
 [hidden]{display:none!important}
@@ -35,16 +45,12 @@ small{display:block;margin-top:8px;font-size:13px;color:#AAB1B8}
 </head>
 <body>
 <model-viewer id="m" src="purifier.glb?v=2" ios-src="purifier.usdz?v=2" alt="A grey wall-mounted water purifier that opens to show four filters and a tank"
- ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
+ ar ar-modes="scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
  camera-controls touch-action="pan-y" interaction-prompt="none" disable-tap
  camera-target="-0.13m 0.04m 0.25m" camera-orbit="0deg 86deg 2.6m" field-of-view="30deg"
  min-camera-orbit="-80deg 40deg 0.9m" max-camera-orbit="80deg 110deg 4.5m"
  environment-image="neutral" exposure="1" tone-mapping="aces">
  <span slot="ar-button"></span>
- <div id="ui" hidden>
-  <p id="hint">Move your phone slowly until the purifier is on the wall.</p>
-  <div id="bar" hidden><button id="prev">Back</button><button id="go">Start</button><button id="next">Next</button></div>
- </div>
 </model-viewer>
 <main>
  <h1>Follow the water</h1>
@@ -54,33 +60,34 @@ small{display:block;margin-top:8px;font-size:13px;color:#AAB1B8}
  <p id="msg" aria-live="polite">Loading the purifier.</p>
  <small>Concept by Abhishek Bhosale. Not a real product. Readings are samples.</small>
 </main>
+<div id="xr" hidden>
+ <div id="xtop"><button id="xend">Close</button><ol aria-label="Steps"><li id="s1">Find</li><li id="s2">Place</li><li id="s3">Explore</li></ol><button id="xmove" hidden>Move</button></div>
+ <div id="coach" aria-hidden="true"><svg viewBox="0 0 230 170" fill="none"><rect x="12" y="10" width="206" height="122" rx="10" fill="#1D2023" fill-opacity=".55" stroke="#fff" stroke-width="2"/><g fill="#fff"><circle cx="35" cy="30" r="2.2"/><circle cx="35" cy="50" r="2.2"/><circle cx="35" cy="70" r="2.2"/><circle cx="35" cy="90" r="2.2"/><circle cx="35" cy="110" r="2.2"/><circle cx="55" cy="30" r="2.2"/><circle cx="55" cy="50" r="2.2"/><circle cx="55" cy="70" r="2.2"/><circle cx="55" cy="90" r="2.2"/><circle cx="55" cy="110" r="2.2"/><circle cx="75" cy="30" r="2.2"/><circle cx="75" cy="50" r="2.2"/><circle cx="75" cy="70" r="2.2"/><circle cx="75" cy="90" r="2.2"/><circle cx="75" cy="110" r="2.2"/><circle cx="95" cy="30" r="2.2"/><circle cx="95" cy="50" r="2.2"/><circle cx="95" cy="70" r="2.2"/><circle cx="95" cy="90" r="2.2"/><circle cx="95" cy="110" r="2.2"/><circle cx="115" cy="30" r="2.2"/><circle cx="115" cy="50" r="2.2"/><circle cx="115" cy="70" r="2.2"/><circle cx="115" cy="90" r="2.2"/><circle cx="115" cy="110" r="2.2"/><circle cx="135" cy="30" r="2.2"/><circle cx="135" cy="50" r="2.2"/><circle cx="135" cy="70" r="2.2"/><circle cx="135" cy="90" r="2.2"/><circle cx="135" cy="110" r="2.2"/><circle cx="155" cy="30" r="2.2"/><circle cx="155" cy="50" r="2.2"/><circle cx="155" cy="70" r="2.2"/><circle cx="155" cy="90" r="2.2"/><circle cx="155" cy="110" r="2.2"/><circle cx="175" cy="30" r="2.2"/><circle cx="175" cy="50" r="2.2"/><circle cx="175" cy="70" r="2.2"/><circle cx="175" cy="90" r="2.2"/><circle cx="175" cy="110" r="2.2"/><circle cx="195" cy="30" r="2.2"/><circle cx="195" cy="50" r="2.2"/><circle cx="195" cy="70" r="2.2"/><circle cx="195" cy="90" r="2.2"/><circle cx="195" cy="110" r="2.2"/></g><g class="ph"><rect x="92" y="62" width="46" height="88" rx="9" fill="#24272B" stroke="#fff" stroke-width="3"/><path d="M108 141h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg></div>
+ <div id="xlow"><p id="xmsg" role="status"></p><div><button id="xplace" hidden>Place here</button><div id="xbar" hidden><button id="xprev">Back</button><button id="xgo">Start</button><button id="xnext">Next</button></div></div></div>
+</div>
 <script>
-const $=id=>document.getElementById(id),m=$('m'),ar=$('ar'),msg=$('msg'),box=document.querySelector('.steps'),ui=$('ui'),bar=$('bar'),hint=$('hint'),go=$('go'),play=$('play');
+const $=id=>document.getElementById(id),m=$('m'),ar=$('ar'),msg=$('msg'),box=document.querySelector('.steps'),play=$('play');
 const T0=4,END=37.7; // the first 4 seconds of the file are the closed purifier
 const steps=[['Closed',T0],['Muddy water',7.4],['Sediment',10.2],['Carbon',14.3],['RO',18.5],['UV',23.2],['Clean water',27.3],['Glass',34.4]];
-let playing=false,started=false,last=-1,inAR=false;
+let playing=false,started=false,last=-1,inAR=false,wall=null; // wall: guided AR, where the phone supports it
 function step(){let i=0;steps.forEach((s,j)=>{if(m.currentTime>=s[1]-.05)i=j});return i}
-function label(){const t=playing?'Pause':started?'Continue':'Start';go.textContent=t;play.textContent=t==='Start'?'Play':t;
- $('prev').hidden=$('next').hidden=!started;if(inAR&&!bar.hidden)hint.textContent=started?steps[step()][0]:'Drag to move it. Tap Start when it looks right.'}
+function label(){play.textContent=playing?'Pause':started?'Continue':'Play'}
 function set(p){playing=p;if(p){started=true;m.play()}else m.pause();label()}
 function reset(){m.pause();m.currentTime=T0;playing=started=false;label()}
 function jump(i){m.currentTime=steps[Math.max(0,Math.min(steps.length-1,i))][1];set(true)}
 const btns=steps.map(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>i?jump(i):reset();box.append(b);return b});
-go.onclick=play.onclick=()=>set(!playing);
-$('prev').onclick=()=>jump(step()-1);$('next').onclick=()=>step()===steps.length-1?reset():jump(step()+1);
-bar.addEventListener('beforexrselect',e=>e.preventDefault()); // a button tap must not move the purifier
+play.onclick=()=>set(!playing);
 function frame(){const a=m.clientWidth/m.clientHeight,r=Math.max(1.6,1.5/a);m.cameraOrbit='0deg 86deg '+r.toFixed(2)+'m';m.jumpCameraToGoal()}
 setInterval(()=>{if(!m.loaded)return;if(playing&&(m.currentTime>=END||m.currentTime<T0-.5))reset();const i=step();if(i!==last){btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const b=btns[i];box.scrollTo({left:b.offsetLeft-box.offsetLeft-40,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});last=i;label()}},100);
-m.addEventListener('load',()=>{frame();m.play();reset();play.hidden=false;
- if(m.canActivateAR){ar.hidden=false;msg.textContent='Stand 1 to 2 metres from a wall with some texture or a picture on it.'}
+m.addEventListener('load',async()=>{frame();m.play();reset();play.hidden=false;
+ try{const x=await import('./ar.js?v=3');if(await x.supported()){await x.prepare();wall=x}}catch(e){console.warn(e)}
+ if(wall||m.canActivateAR){ar.hidden=false;msg.textContent='Stand about 2 metres from a wall. We will guide you.'}
  else if(/Android|iPhone|iPad/i.test(navigator.userAgent))msg.textContent=/Android/i.test(navigator.userAgent)?'AR is not available here. Open this page in Chrome and check that your phone supports Google Play Services for AR.':'AR is not available here. Open this page in Safari.';
  else msg.textContent='Open this page on your phone to see it on your wall. Drag to look around.'});
 m.addEventListener('error',()=>{if(!m.loaded)msg.textContent='The purifier did not load. Check your connection and reload the page.'});
-ar.onclick=()=>{reset();m.activateAR()};
-m.addEventListener('ar-status',e=>{const s=e.detail.status;
- if(s==='session-started'){inAR=true;ui.hidden=false;bar.hidden=true;hint.textContent='Move your phone slowly until the purifier is on the wall.';reset()}
- else if(s==='object-placed'){bar.hidden=false;label()}
- else{inAR=false;ui.hidden=true;reset();if(s==='failed')msg.textContent='AR could not start. Move to a brighter place and try again.'}});
+ar.onclick=async()=>{reset();if(!wall)return m.activateAR();
+ try{inAR=true;await wall.start(()=>{inAR=false;frame()})}catch(e){inAR=false;console.warn(e);if(e.name==='NotAllowedError')msg.textContent='Camera access is needed for AR. Tap the button again and choose Allow.';else{wall=null;msg.textContent='Tap again to open the standard AR view.'}}};
+m.addEventListener('ar-status',e=>{if(e.detail.status==='failed')msg.textContent='AR could not start. Move to a brighter place and try again.'});
 addEventListener('resize',()=>m.loaded&&!inAR&&frame());
 </script>
 </body>
