@@ -3,92 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>See inside a water purifier</title>
-<meta name="description" content="Put a concept water purifier on your wall and follow the water through each filter.">
-<meta name="theme-color" content="#4A5058">
+<title>See it on your wall · Wall-mount purifier</title>
+<meta name="description" content="Check if a wall-mount water purifier fits your wall, at true size, in AR. A concept by Abhishek Bhosale.">
+<meta name="theme-color" content="#FFFFFF">
 <script type="module" src="model-viewer.min.js"></script>
 <style>
-@font-face{font-family:Albert;font-weight:300;src:url(albert-sans-latin-300-normal.woff2)}
+@font-face{font-family:Albert;font-weight:400;src:url(albert400.ttf)}
 @font-face{font-family:Albert;font-weight:500;src:url(albert-sans-latin-500-normal.woff2)}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font:500 17px/1.45 Albert,system-ui,sans-serif;color:#F3F4F5;background:#24272B;display:flex;flex-direction:column;height:100svh;min-height:560px}
-model-viewer{flex:1;min-height:0;width:100%;background:radial-gradient(circle at 50% 62%,#8C959E,#4A5058 60%,#33373D);--poster-color:transparent;--progress-bar-color:#E9ECEE}
-main{padding:18px 20px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:560px;margin:0 auto}
-h1{font-weight:300;font-size:30px;line-height:1.15;margin:0 0 14px}
-.steps{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:3px 20px;scrollbar-width:none}
-.steps button{flex:none;min-height:44px;padding:0 16px;border:1px solid #59616A;border-radius:22px;background:#33373D;color:inherit;font:inherit;font-size:16px}
-.steps button[aria-pressed=true]{background:#E9ECEE;color:#1D2023;border-color:#E9ECEE}
-#ar{width:100%;min-height:56px;border:0;border-radius:28px;background:#E9ECEE;color:#1D2023;font:inherit;font-size:19px}
-button{cursor:pointer}button:focus-visible{outline:3px solid #9FD3FF;outline-offset:2px}
-#play{width:100%;min-height:52px;margin-bottom:10px;border:1px solid #59616A;border-radius:26px;background:#33373D;color:inherit;font:inherit;font-size:18px}
-#xrc{position:fixed;inset:0;z-index:5}
-#xr{position:fixed;inset:0;z-index:10;color:#F3F4F5;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom));text-align:center}
-#xr button{min-height:56px;padding:0 20px;border:0;border-radius:28px;background:rgba(29,32,35,.86);color:#F3F4F5;font:inherit;font-size:17px}
-#xr #xplace,#xr #xgo{background:#F3F4F5;color:#1D2023;font-size:20px;min-width:170px}#xr #xplace{min-width:240px}#xr #xplace:disabled{background:rgba(29,32,35,.8);color:#AAB1B8}
-#xtop{width:100%;display:flex;gap:8px;justify-content:space-between;align-items:center}
-#xtop button{min-height:46px;min-width:68px;padding:0 10px;font-size:16px}
-#xr ol{flex:1;display:flex;justify-content:center;gap:4px;margin:0;padding:0;list-style:none;font-size:14px}
-#xr li{padding:8px 9px;border-radius:18px;background:rgba(29,32,35,.7);color:#C3C8CE}#xr li.now{background:#F3F4F5;color:#1D2023}#xr li.done{color:#8FE7B4}
-#coach{margin:auto;width:230px}#coach svg{width:100%;display:block}
-#coach .ph{animation:sweep 3.2s ease-in-out infinite}@keyframes sweep{0%,100%{transform:translateX(-46px)}50%{transform:translateX(46px)}}
-@media(prefers-reduced-motion:reduce){#coach .ph{animation:none}}
-#xlow{margin-top:auto;width:100%}#coach:not([hidden])~#xlow{margin-top:0}
-#xmsg{display:inline-block;max-width:340px;margin:0 0 14px;padding:12px 20px;border-radius:24px;background:rgba(29,32,35,.86);font-size:18px;line-height:1.35}
-#xbar{display:flex;gap:10px;justify-content:center}
-body[data-ar] model-viewer,body[data-ar] main{visibility:hidden}
-#msg{margin:12px 0 0;font-size:15px;color:#C3C8CE}
-small{display:block;margin-top:8px;font-size:13px;color:#AAB1B8}
+@font-face{font-family:Albert;font-weight:600;src:url(albert600.ttf)}
+:root{--ink:#1C1F22;--ink2:#454B51;--mute:#767C82;--line:#E3E5E6;--acc:#2E6DE6;--accs:#DCE6FA;--glass:rgba(22,24,27,.66)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:400 16px/1.45 Albert,system-ui,sans-serif;color:var(--ink);background:#fff;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button,a{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #8FB4FF;outline-offset:2px}
 [hidden]{display:none!important}
-@media(min-width:900px) and (min-height:600px){h1{font-size:36px}.steps{flex-wrap:wrap}}
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+header h1{font-size:16px;font-weight:500;margin:0}
+.cart{position:relative;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ink)}
+.cart b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;line-height:18px;font-weight:600}
+.hero{position:relative;background:linear-gradient(#E9EBEC,#D7DADC)}
+model-viewer{width:100%;height:min(112vw,520px);--poster-color:transparent;--progress-bar-color:var(--acc)}
+#see{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 18px;border:1px solid var(--line);border-radius:24px;background:#fff;color:var(--acc);font-size:16px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.08);white-space:nowrap}
+main{max-width:560px;margin:0 auto;padding:20px 20px 0}
+main h2{font-size:26px;font-weight:500;line-height:1.2;margin:0 0 6px}
+.spec{color:var(--mute);margin:0 0 14px}
+.price{font-size:28px;font-weight:600;margin:0 0 16px}
+hr{border:0;border-top:1px solid var(--line);margin:0 0 14px}
+.note{color:var(--ink2);font-size:15px;margin:0 0 8px}
+small{display:block;color:var(--mute);font-size:13px;margin:18px 0 0}
+.buy{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 30%)}
+.btn{display:block;width:100%;max-width:528px;margin:0 auto;min-height:56px;border:0;border-radius:28px;background:var(--acc);color:#fff;font-size:17px;font-weight:600}
+.btn.ghost{background:none;color:var(--ink2);font-weight:500;min-height:48px;margin-top:4px}
+/* sheet before the camera */
+#veil{position:fixed;inset:0;z-index:6;background:rgba(10,12,14,.45)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:7;max-width:600px;margin:0 auto;padding:12px 24px calc(20px + env(safe-area-inset-bottom));background:#fff;border-radius:28px 28px 0 0}
+#sheet .grip{width:40px;height:4px;border-radius:2px;background:#CACECE;margin:0 auto 20px}
+#sheet h3{font-size:24px;font-weight:500;margin:0 0 4px}
+#sheet p{margin:0 0 18px;color:var(--mute)}
+#sheet ol{list-style:none;margin:0 0 18px;padding:0}
+#sheet li{display:flex;align-items:center;gap:14px;min-height:48px;font-size:17px}
+#sheet li span{width:30px;height:30px;border-radius:15px;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-size:14px;font-weight:600;flex:none}
+#sheet .fine{font-size:13px;margin-bottom:14px}
+#qr{display:block;width:160px;margin:4px auto 12px}
+/* AR overlay */
+#xrc{position:fixed;inset:0;z-index:5}
+#xr{position:fixed;inset:0;z-index:10;color:#fff;font-family:Albert,system-ui,sans-serif}
+body[data-ar] header,body[data-ar] .hero,body[data-ar] main,body[data-ar] .buy{visibility:hidden}
+#xtop{position:absolute;top:calc(12px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center}
+#xend{position:absolute;left:16px;top:0;width:44px;height:44px;border:0;border-radius:22px;background:var(--glass);color:#fff;display:grid;place-items:center}
+#xchip{margin-top:5px;padding:7px 18px;border-radius:17px;background:var(--glass);font-size:15px;font-weight:500}
+#xprog{position:absolute;top:50px;display:flex;gap:10px}#xprog i{width:26px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}#xprog i.on{background:#fff}
+#coach{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:200px}#coach svg{width:100%;display:block}
+#coach .ph{animation:sweep 3s ease-in-out infinite}@keyframes sweep{0%,100%{transform:translateX(-40px)}50%{transform:translateX(40px)}}
+@media(prefers-reduced-motion:reduce){#coach .ph{animation:none}}
+#xlow{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:520px;margin:0 auto}
+#xcard{padding:16px 18px;border-radius:24px;background:var(--glass);text-align:center}
+#xmsg{margin:0;font-size:18px;font-weight:500}#xsub{margin:4px 0 0;font-size:14px;color:rgba(255,255,255,.78)}
+#xcard button{margin-top:14px;min-height:52px;min-width:180px;padding:0 26px;border:0;border-radius:26px;background:#fff;color:var(--ink);font-size:17px;font-weight:600}
+#xplace:disabled{opacity:.45}
+#xchk{display:flex;justify-content:space-between;align-items:flex-start;padding:0 18px}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:#fff;font-size:13px;font-weight:500;padding:0;min-width:64px}
+.ctl i{width:50px;height:50px;border-radius:25px;background:var(--glass);display:grid;place-items:center}
+#xreach[aria-pressed=true] i{background:#fff}#xreach[aria-pressed=false] svg *{stroke:#fff}
+#xshot i{width:68px;height:68px;border-radius:34px;background:none;border:4px solid #fff;position:relative}#xshot i::after{content:'';position:absolute;inset:5px;border-radius:50%;background:#fff}
+#xcart{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:26px;background:#fff;color:var(--ink)}
+#xcart div{flex:1;min-width:0}#xcart b{display:block;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#xcart span{font-size:15px;font-weight:600}
+#xbuy{min-height:50px;padding:0 22px;border:0;border-radius:25px;background:var(--acc);color:#fff;font-size:16px;font-weight:600;white-space:nowrap}
+#xnear{position:absolute;left:50%;top:96px;transform:translateX(-50%);padding:8px 16px;border-radius:16px;background:var(--glass);font-size:14px;white-space:nowrap}
+#xdrag{position:absolute;inset:0;touch-action:none}
+#xtoast{position:absolute;left:16px;right:16px;bottom:calc(220px + env(safe-area-inset-bottom));max-width:500px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#fff;color:var(--ink)}
+#xtoast img{width:44px;height:60px;object-fit:cover;border-radius:8px}#xtoast div{flex:1;display:flex;flex-direction:column}#xtoast b{font-weight:600;font-size:15px}#xtoast span{font-size:13px;color:var(--mute)}
+#xtoast a,#xtoast button{min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--accs);color:var(--acc);font-size:14px;font-weight:600;text-decoration:none;display:grid;place-items:center}
+#xflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#xflash.go{animation:fl .35s ease-out}@keyframes fl{from{opacity:.8}to{opacity:0}}
+body[data-ar=move] #xlow{bottom:calc(24px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<model-viewer id="m" src="purifier.glb?v=2" ios-src="purifier.usdz?v=2" alt="A grey wall-mounted water purifier that opens to show four filters and a tank"
- ar ar-modes="scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
- camera-controls touch-action="pan-y" interaction-prompt="none" disable-tap
- camera-target="-0.13m 0.04m 0.25m" camera-orbit="0deg 86deg 2.6m" field-of-view="30deg"
- min-camera-orbit="-80deg 40deg 0.9m" max-camera-orbit="80deg 110deg 4.5m"
- environment-image="neutral" exposure="1" tone-mapping="aces">
- <span slot="ar-button"></span>
-</model-viewer>
-<main>
- <h1>Follow the water</h1>
- <div class="steps" role="group" aria-label="Jump to a step"></div>
- <button id="play" hidden>Play</button>
- <button id="ar" hidden>View on my wall</button>
- <p id="msg" aria-live="polite">Loading the purifier.</p>
- <small>Concept by Abhishek Bhosale. Not a real product. Readings are samples.</small>
-</main>
-<div id="xr" hidden>
- <div id="xtop"><button id="xend">Close</button><ol aria-label="Steps"><li id="s1">Find</li><li id="s2">Place</li><li id="s3">Explore</li></ol><button id="xmove" hidden>Move</button></div>
- <div id="coach" aria-hidden="true"><svg viewBox="0 0 230 170" fill="none"><rect x="12" y="10" width="206" height="122" rx="10" fill="#1D2023" fill-opacity=".55" stroke="#fff" stroke-width="2"/><g fill="#fff"><circle cx="35" cy="30" r="2.2"/><circle cx="35" cy="50" r="2.2"/><circle cx="35" cy="70" r="2.2"/><circle cx="35" cy="90" r="2.2"/><circle cx="35" cy="110" r="2.2"/><circle cx="55" cy="30" r="2.2"/><circle cx="55" cy="50" r="2.2"/><circle cx="55" cy="70" r="2.2"/><circle cx="55" cy="90" r="2.2"/><circle cx="55" cy="110" r="2.2"/><circle cx="75" cy="30" r="2.2"/><circle cx="75" cy="50" r="2.2"/><circle cx="75" cy="70" r="2.2"/><circle cx="75" cy="90" r="2.2"/><circle cx="75" cy="110" r="2.2"/><circle cx="95" cy="30" r="2.2"/><circle cx="95" cy="50" r="2.2"/><circle cx="95" cy="70" r="2.2"/><circle cx="95" cy="90" r="2.2"/><circle cx="95" cy="110" r="2.2"/><circle cx="115" cy="30" r="2.2"/><circle cx="115" cy="50" r="2.2"/><circle cx="115" cy="70" r="2.2"/><circle cx="115" cy="90" r="2.2"/><circle cx="115" cy="110" r="2.2"/><circle cx="135" cy="30" r="2.2"/><circle cx="135" cy="50" r="2.2"/><circle cx="135" cy="70" r="2.2"/><circle cx="135" cy="90" r="2.2"/><circle cx="135" cy="110" r="2.2"/><circle cx="155" cy="30" r="2.2"/><circle cx="155" cy="50" r="2.2"/><circle cx="155" cy="70" r="2.2"/><circle cx="155" cy="90" r="2.2"/><circle cx="155" cy="110" r="2.2"/><circle cx="175" cy="30" r="2.2"/><circle cx="175" cy="50" r="2.2"/><circle cx="175" cy="70" r="2.2"/><circle cx="175" cy="90" r="2.2"/><circle cx="175" cy="110" r="2.2"/><circle cx="195" cy="30" r="2.2"/><circle cx="195" cy="50" r="2.2"/><circle cx="195" cy="70" r="2.2"/><circle cx="195" cy="90" r="2.2"/><circle cx="195" cy="110" r="2.2"/></g><g class="ph"><rect x="92" y="62" width="46" height="88" rx="9" fill="#24272B" stroke="#fff" stroke-width="3"/><path d="M108 141h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg></div>
- <div id="xlow"><p id="xmsg" role="status"></p><div><button id="xplace" hidden>Place here</button><div id="xbar" hidden><button id="xprev">Back</button><button id="xgo">Start</button><button id="xnext">Next</button></div></div></div>
+<header><h1>Water purifiers</h1><button class="cart" id="cartb" aria-label="Cart, 0 items"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13z"/><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"/></svg><b id="count" hidden>0</b></button></header>
+<div class="hero">
+ <model-viewer id="m" src="purifier_plain.glb?v=5" alt="A grey wall-mount water purifier, 34 cm wide and 48 cm tall" camera-controls touch-action="pan-y" interaction-prompt="none" disable-zoom
+  camera-orbit="-18deg 84deg auto" min-camera-orbit="-70deg 60deg auto" max-camera-orbit="70deg 100deg auto" environment-image="neutral" exposure="1.05" tone-mapping="aces" shadow-intensity="0"
+  ar ar-modes="scene-viewer" ar-placement="wall" ar-scale="fixed"><span slot="ar-button"></span></model-viewer>
+ <button id="see"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M16 2h4v4M20 16v4h-4M6 20H2v-4M7 11l4-3l4 3v5H7z"/></svg>See it on your wall</button>
 </div>
-<script>
-const $=id=>document.getElementById(id),m=$('m'),ar=$('ar'),msg=$('msg'),box=document.querySelector('.steps'),play=$('play');
-const T0=4,END=37.7; // the first 4 seconds of the file are the closed purifier
-const steps=[['Closed',T0],['Muddy water',7.4],['Sediment',10.2],['Carbon',14.3],['RO',18.5],['UV',23.2],['Clean water',27.3],['Glass',34.4]];
-let playing=false,started=false,last=-1,inAR=false,wall=null; // wall: guided AR, where the phone supports it
-function step(){let i=0;steps.forEach((s,j)=>{if(m.currentTime>=s[1]-.05)i=j});return i}
-function label(){play.textContent=playing?'Pause':started?'Continue':'Play'}
-function set(p){playing=p;if(p){started=true;m.play()}else m.pause();label()}
-function reset(){m.pause();m.currentTime=T0;playing=started=false;label()}
-function jump(i){m.currentTime=steps[Math.max(0,Math.min(steps.length-1,i))][1];set(true)}
-const btns=steps.map(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>i?jump(i):reset();box.append(b);return b});
-play.onclick=()=>set(!playing);
-function frame(){const a=m.clientWidth/m.clientHeight,r=Math.max(1.6,1.5/a);m.cameraOrbit='0deg 86deg '+r.toFixed(2)+'m';m.jumpCameraToGoal()}
-setInterval(()=>{if(!m.loaded)return;if(playing&&(m.currentTime>=END||m.currentTime<T0-.5))reset();const i=step();if(i!==last){btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const b=btns[i];box.scrollTo({left:b.offsetLeft-box.offsetLeft-40,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});last=i;label()}},100);
-m.addEventListener('load',async()=>{frame();m.play();reset();play.hidden=false;
- try{const x=await import('./ar.js?v=3');if(await x.supported()){await x.prepare();wall=x}}catch(e){console.warn(e)}
- if(wall||m.canActivateAR){ar.hidden=false;msg.textContent='Stand about 2 metres from a wall. We will guide you.'}
- else if(/Android|iPhone|iPad/i.test(navigator.userAgent))msg.textContent=/Android/i.test(navigator.userAgent)?'AR is not available here. Open this page in Chrome and check that your phone supports Google Play Services for AR.':'AR is not available here. Open this page in Safari.';
- else msg.textContent='Open this page on your phone to see it on your wall. Drag to look around.'});
-m.addEventListener('error',()=>{if(!m.loaded)msg.textContent='The purifier did not load. Check your connection and reload the page.'});
-ar.onclick=async()=>{reset();if(!wall)return m.activateAR();
- try{inAR=true;await wall.start(()=>{inAR=false;frame()})}catch(e){inAR=false;console.warn(e);if(e.name==='NotAllowedError')msg.textContent='Camera access is needed for AR. Tap the button again and choose Allow.';else{wall=null;msg.textContent='Tap again to open the standard AR view.'}}};
-m.addEventListener('ar-status',e=>{if(e.detail.status==='failed')msg.textContent='AR could not start. Move to a brighter place and try again.'});
-addEventListener('resize',()=>m.loaded&&!inAR&&frame());
+<main>
+ <h2>Wall-mount RO purifier</h2>
+ <p class="spec">RO + UV · 7 L tank · 34 × 48 cm</p>
+ <p class="price">₹18,499</p>
+ <hr>
+ <p class="note">Free installation · Delivery in 2 days</p>
+ <p class="note">Needs a power socket and a water point nearby.</p>
+ <small>A concept by Abhishek Bhosale. Shown with an example product; price and details are placeholders.</small>
+</main>
+<div class="buy"><button class="btn" id="add">Add to cart</button></div>
+
+<div id="veil" hidden></div>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden>
+ <div class="grip"></div>
+ <h3 id="sh">See it on your wall</h3>
+ <p id="shp">Check the true size before you buy.</p>
+ <div id="steps"><ol><li><span>1</span>Point at the wall</li><li><span>2</span>Place it</li><li><span>3</span>Check the fit</li></ol>
+ <p class="fine" id="fine">Your browser will ask to use the camera. Nothing is recorded or saved.</p></div>
+ <img id="qr" src="qr.png" alt="QR code to open this page on your phone" hidden>
+ <button class="btn" id="go">Start camera</button>
+ <button class="btn ghost" id="later">Not now</button>
+ <a id="ql" rel="ar" hidden><img alt="" width="1" height="1"></a>
+</section>
+
+<div id="xr" hidden>
+ <div id="xflash"></div>
+ <div id="xdrag" hidden></div>
+ <div id="xtop"><button id="xend" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div id="xchip">Find the wall</div><div id="xprog" aria-hidden="true"><i></i><i></i><i></i></div></div>
+ <div id="xnear" hidden>Step back to see it all</div>
+ <div id="coach" aria-hidden="true"><svg viewBox="0 0 200 150" fill="none"><g fill="#fff">
+  <circle cx="30" cy="22" r="2.2"/><circle cx="50" cy="22" r="2.2"/><circle cx="70" cy="22" r="2.2"/><circle cx="90" cy="22" r="2.2"/><circle cx="110" cy="22" r="2.2"/><circle cx="130" cy="22" r="2.2"/><circle cx="150" cy="22" r="2.2"/><circle cx="170" cy="22" r="2.2"/>
+  <circle cx="30" cy="42" r="2.2"/><circle cx="50" cy="42" r="2.2"/><circle cx="70" cy="42" r="2.2"/><circle cx="90" cy="42" r="2.2"/><circle cx="110" cy="42" r="2.2"/><circle cx="130" cy="42" r="2.2"/><circle cx="150" cy="42" r="2.2"/><circle cx="170" cy="42" r="2.2"/>
+  <circle cx="30" cy="62" r="2.2"/><circle cx="50" cy="62" r="2.2"/><circle cx="70" cy="62" r="2.2"/><circle cx="90" cy="62" r="2.2"/><circle cx="110" cy="62" r="2.2"/><circle cx="130" cy="62" r="2.2"/><circle cx="150" cy="62" r="2.2"/><circle cx="170" cy="62" r="2.2"/>
+  <circle cx="30" cy="82" r="2.2"/><circle cx="50" cy="82" r="2.2"/><circle cx="70" cy="82" r="2.2"/><circle cx="90" cy="82" r="2.2"/><circle cx="110" cy="82" r="2.2"/><circle cx="130" cy="82" r="2.2"/><circle cx="150" cy="82" r="2.2"/><circle cx="170" cy="82" r="2.2"/></g>
+  <g class="ph"><rect x="78" y="56" width="44" height="84" rx="9" fill="rgba(22,24,27,.7)" stroke="#fff" stroke-width="3"/><path d="M93 131h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg></div>
+ <div id="xtoast" role="status" hidden></div>
+ <div id="xlow">
+  <div id="xcard"><p id="xmsg" role="status">Getting ready</p><p id="xsub" hidden></p><button id="xplace" hidden>Place here</button><button id="xdone" hidden>Done</button></div>
+  <div id="xchk" hidden>
+   <button class="ctl" id="xmove"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M9 5l3-3l3 3M9 19l3 3l3-3M5 9l-3 3l3 3M19 9l3 3l-3 3"/></svg></i>Move</button>
+   <button class="ctl" id="xshot" aria-label="Take a photo"><i></i>Photo</button>
+   <button class="ctl" id="xreach" aria-pressed="true"><i><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#2E6DE6" stroke-width="1.8"><circle cx="13" cy="13" r="10" stroke-dasharray="3 3"/><circle cx="13" cy="13" r="2.5" fill="#2E6DE6"/></svg></i>Reach</button>
+  </div>
+  <div id="xcart" hidden><div><b>Wall-mount purifier</b><span>₹18,499</span></div><button id="xbuy">Add to cart</button></div>
+ </div>
+</div>
+
+<script type="module">
+const $=id=>document.getElementById(id),m=$('m'),ua=navigator.userAgent;
+const iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),phone=iOS||/Android/.test(ua);
+let wall=null,n=0;
+// one cart for the page, the AR view and the iPhone banner
+const add=()=>{n++;$('count').textContent=n;$('count').hidden=false;$('cartb').setAttribute('aria-label','Cart, '+n+(n>1?' items':' item'))};
+$('add').onclick=add;document.addEventListener('cart',add);
+// iPhone: Apple's own AR viewer, with sizing locked and an Add to cart banner
+const qlUrl='purifier.usdz?v=5#allowsContentScaling=0&callToAction='+encodeURIComponent('Add to cart')+'&checkoutTitle='+encodeURIComponent('Wall-mount purifier')+'&checkoutSubtitle='+encodeURIComponent('True size · Example product')+'&price='+encodeURIComponent('₹18,499');
+$('ql').href=qlUrl;$('ql').addEventListener('message',e=>{if(e.data==='_apple_ar_quicklook_button_tapped')add()});
+const canQL=iOS&&document.createElement('a').relList.supports?.('ar');
+function open(){
+ const ok=!!(wall||canQL||m.canActivateAR);
+ $('shp').textContent=ok?'Check the true size before you buy.':phone?'AR does not work in this browser.':'AR works on your phone.';
+ $('steps').hidden=!ok;$('qr').hidden=phone||ok;
+ $('fine').textContent=iOS?'Your iPhone opens its own AR viewer. The size is locked to the real product.':'Your browser will ask to use the camera. Nothing is recorded or saved.';
+ $('go').textContent=ok?'Start camera':'Open the 3D view';
+ $('go').dataset.mode=ok?'ar':'3d';
+ if(!ok&&phone)$('shp').textContent=iOS?'Open this page in Safari to see it on your wall. You can still turn it in 3D.':'Open this page in Chrome to see it on your wall. You can still turn it in 3D.';
+ if(!ok&&!phone)$('shp').textContent='Scan this code with your phone camera to see it on your wall. On this computer you can turn it in 3D.';
+ $('veil').hidden=$('sheet').hidden=false;$('go').focus()}
+function close(){$('veil').hidden=$('sheet').hidden=true;$('see').focus()}
+$('see').onclick=open;$('later').onclick=close;$('veil').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close()});
+$('go').onclick=async()=>{
+ if($('go').dataset.mode==='3d'){close();m.scrollIntoView({behavior:'smooth'});m.cameraOrbit="30deg 84deg auto";return}
+ close();
+ if(wall){try{await wall.start(()=>{})}catch(e){console.warn(e);if(e.name==='NotAllowedError'){$('shp').textContent='Camera access is needed. Tap Start camera and choose Allow.';open()}else{wall=null;m.canActivateAR?m.activateAR():open()}}return}
+ if(canQL)return $('ql').click();
+ if(m.canActivateAR)return m.activateAR()};
+import('./ar.js?v=5').then(async x=>{if(await x.supported()){wall=x;x.prepare().catch(()=>{})}}).catch(e=>console.warn(e));
 </script>
 </body>
 </html>
